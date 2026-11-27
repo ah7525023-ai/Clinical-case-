@@ -1,0 +1,94 @@
+
+<textarea id="hpi" placeholder="Describe onset, location, character, radiation, associated symptoms, timing and aggravating or relieving factors..."></textarea>
+
+<label>Past Medical History</label>
+
+<textarea id="history" placeholder="Previous diseases, operations and hospital admissions..."></textarea>
+
+<label>Drug History</label>
+
+<textarea id="drugs" placeholder="Current medications and allergies..."></textarea>
+
+<label>Physical Examination</label>
+
+<textarea id="exam" placeholder="Vital signs and examination findings..."></textarea>
+
+<button class="btn" onclick="analyzeCase()">Generate Educational DDx</button>
+
+<div id="result" class="result hidden"></div>
+
+</section>
+
+</main>
+
+<footer>
+
+<h3>ClinicalCase</h3>
+
+<p>Learn. Analyze. Diagnose. Manage.</p>
+
+<p>Educational purposes only — not a substitute for professional medical judgment.</p>
+
+</footer>
+
+<script>
+
+function analyzeCase(){
+
+const age=document.getElementById('age').value;
+
+const complaint=document.getElementById('complaint').value.trim();
+
+const hpi=document.getElementById('hpi').value.trim();
+
+const exam=document.getElementById('exam').value.trim();
+
+if(!age||!complaint||!hpi){
+
+alert("Please enter age, chief complaint and HPI.");
+
+return;
+
+}
+
+let text=(complaint+" "+hpi+" "+exam).toLowerCase();
+
+let diagnoses=[];
+
+if(text.includes("chest pain")){
+
+diagnoses=["Acute Coronary Syndrome","Pulmonary Embolism","Pneumonia","Gastroesophageal Reflux Disease","Musculoskeletal Chest Pain"];
+
+}else if(text.includes("abdominal pain")){
+
+diagnoses=["Acute Appendicitis","Gastritis","Peptic Ulcer Disease","Biliary Disease","Acute Pancreatitis"];
+
+}else if(text.includes("fever")){
+
+diagnoses=["Viral Infection","Bacterial Infection","Urinary Tract Infection","Pneumonia","Malaria (depending on exposure)"];
+
+}else if(text.includes("headache")){
+
+diagnoses=["Migraine","Tension-Type Headache","Cluster Headache","Meningitis (consider red flags)","Secondary Headache"];
+
+}else if(text.includes("shortness of breath")||text.includes("dyspnea")){
+
+diagnoses=["Asthma","Pneumonia","Heart Failure","Pulmonary Embolism","COPD Exacerbation"];
+
+}else{
+
+diagnoses=["Further clinical assessment is required","Consider common causes based on history","Evaluate important and life-threatening causes"];
+
+}
+
+let html="<h3>Educational Differential Diagnosis</h3>";
+
+html+="<p>Patient: "+age+" years old | "+complaint+"</p><ol>";
+
+diagnoses.forEach(d=>html+="<li>"+d+"</li>");
+
+html+="</ol><p><strong>Important:</strong> These are preliminary educational possibilities, not validated diagnostic conclusions. Review vital signs, examination, investigations and clinical red flags before reaching a diagnosis.</p>";
+
+document.getElementById("result").innerHTML=html;
+
+document.getElementById("result").classList.remove("hidden");
