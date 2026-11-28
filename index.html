@@ -18,17 +18,17 @@ body{
 
  margin:0;background:#f3f6fb;color:#17243a;
 
- font-family:Arial,sans-serif;
+ font-family:Arial,sans-serif
 
 }
 
 header{
 
- background:#102b46;color:white;padding:25px 6%;
+ background:#102b46;color:white;padding:25px 6%
 
 }
 
-header h1{margin:0;font-size:27px}
+header h1{margin:0;font-size:29px}
 
 header p{color:#b9cce0}
 
@@ -38,11 +38,13 @@ main{max-width:1050px;margin:25px auto;padding:15px}
 
  background:white;padding:23px;margin-bottom:18px;
 
- border-radius:13px;box-shadow:0 3px 15px #17243a0c;
+ border-radius:13px;box-shadow:0 3px 15px #17243a0c
 
 }
 
-h2{font-size:19px;color:#14517a;margin-top:0}
+h2{font-size:20px;color:#14517a;margin-top:0}
+
+h3{color:#14517a}
 
 .grid{
 
@@ -58,7 +60,7 @@ input,textarea,select{
 
  width:100%;padding:12px;border:1px solid #d5deea;
 
- border-radius:7px;font-size:15px;background:white;
+ border-radius:7px;font-size:15px;background:white;color:#17243a
 
 }
 
@@ -70,7 +72,7 @@ button{
 
  background:#176b9b;color:white;font-size:15px;
 
- cursor:pointer;margin:5px;
+ cursor:pointer;margin:5px
 
 }
 
@@ -78,13 +80,31 @@ button.secondary{background:#52677d}
 
 button.green{background:#17845a}
 
+button.red{background:#b42318}
+
 .actions{text-align:center;padding:15px}
 
 #result{
 
  display:none;background:#eef6ff;padding:20px;
 
- border-radius:10px;margin-top:20px;
+ border-radius:10px;margin-top:20px
+
+}
+
+.case-item{
+
+ padding:14px;border-bottom:1px solid #ddd;
+
+ margin-bottom:8px
+
+}
+
+.warning{
+
+ background:#fff0ed;color:#a52620;
+
+ padding:12px;border-radius:8px
 
 }
 
@@ -98,15 +118,19 @@ footer{text-align:center;padding:25px;color:#758397}
 
  .card{padding:16px}
 
+ button{max-width:100%}
+
 }
 
 @media print{
 
- button{display:none}
+ button{display:none!important}
 
  body{background:white}
 
  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+
+ #result{display:block!important}
 
 }
 
@@ -230,14 +254,13 @@ footer{text-align:center;padding:25px;color:#758397}
 
 <label>Social History</label>
 
-<textarea id="social" placeholder="Smoking, alcohol, occupation, lifestyle..."></textarea>
+<textarea id="social" placeholder="Smoking, occupation, lifestyle..."></textarea>
 
 </div>
 
 <div class="card">
 
 <h2>07. Review of Systems (ROS)</h2>
-
 <textarea id="ros" placeholder="General, cardiovascular, respiratory, gastrointestinal, neurological, genitourinary and musculoskeletal symptoms..."></textarea>
 
 </div>
@@ -248,8 +271,7 @@ footer{text-align:center;padding:25px;color:#758397}
 
 <label>General Examination</label>
 
-<textarea id="general" placeholder="General appearance, consciousness, pallor, jaundice, cyanosis, edema...
-  "></textarea>
+<textarea id="general" placeholder="General appearance, consciousness, pallor, jaundice, cyanosis, edema..."></textarea>
 
 <label>Cardiovascular Examination</label>
 
@@ -407,7 +429,7 @@ const fields = [
 
 function getData(){
 
- let data={};
+ const data={};
 
  fields.forEach(id=>{
 
@@ -419,59 +441,55 @@ function getData(){
 
 }
 
-function saveCase(){
+function readCases(){
 
- let data=getData();
+ try{
 
- if(!data.complaint){
+  return JSON.parse(localStorage.getItem('clinicalCases')||'[]');
 
-  alert('Please enter the chief complaint.');
+ }catch(error){
 
-  return;
+  return [];
 
  }
-
- let cases=JSON.parse(localStorage.getItem('clinicalCases')||'[]');
-
- data.savedAt=new Date().toLocaleString();
-
- cases.push(data);
-
- localStorage.setItem('clinicalCases',JSON.stringify(cases));
-
- showCases();
-
- alert('Case saved successfully!');
 
 }
 
-function showCases(){
+function saveCase(){
 
- let cases=JSON.parse(localStorage.getItem('clinicalCases')||'[]');
+ const data=getData();
 
- let box=document.getElementById('savedCases');
+ if(!data.complaint.trim()){
 
- if(!cases.length){
+  alert('Please enter the chief complaint.');
 
-  box.innerHTML='No saved cases yet.';
+  document.getElementById('complaint').focus();
 
   return;
 
  }
 
- box.innerHTML=cases.map((c,i)=>`
+ const cases=readCases();
 
- <div style="padding:12px;border-bottom:1px solid #ddd">
+ data.savedAt=new Date().toLocaleString();
 
- <strong>${escapeHTML(c.name||'Patient')} - ${escapeHTML(c.complaint)}</strong>
+ data.caseId=Date.now();
 
- <p>${escapeHTML(c.savedAt)}</p>
+ cases.push(data);
 
- <button onclick="loadCase(${i})">Open</button>
+ try{
 
- <button class="secondary" onclick="deleteCase(${i})">Delete</button>
+  localStorage.setItem('clinicalCases',JSON.stringify(cases));
 
- </div>`).join('');
+  showCases();
+
+  alert('Case saved successfully!');
+
+ }catch(error){
+
+  alert('Unable to save case. Browser storage may be full.');
+
+ }
 
 }
 
@@ -479,30 +497,78 @@ function escapeHTML(value){
 
  return String(value||'').replace(/[&<>"']/g,c=>({
 
- '&':'&amp;','<':'&lt;','>':'&gt;',
+  '&':'&amp;',
 
- '"':'&quot;',"'":'&#39;'
+  '<':'&lt;',
+  '>':'&gt;',
+
+  '"':'&quot;',
+
+  "'":'&#39;'
 
  }[c]));
 
 }
 
+function showCases(){
+
+ const cases=readCases();
+
+ const box=document.getElementById('savedCases');
+
+ if(!cases.length){
+
+  box.textContent='No saved cases yet.';
+
+  return;
+
+ }
+
+ box.innerHTML=cases.map((c,i)=>`
+
+  <div class="case-item">
+
+   <strong>${escapeHTML(c.name||'Patient')} - ${escapeHTML(c.complaint)}</strong>
+
+   <p>${escapeHTML(c.savedAt)}</p>
+
+   <button type="button" onclick="loadCase(${i})">Open</button>
+
+   <button type="button" class="red" onclick="deleteCase(${i})">Delete</button>
+
+  </div>
+
+ `).join('');
+
+}
+
 function loadCase(i){
-  let cases=JSON.parse(localStorage.getItem('clinicalCases')||'[]');
+
+ const cases=readCases();
+
+ const data=cases[i];
+
+ if(!data)return;
 
  fields.forEach(id=>{
 
-  document.getElementById(id).value=cases[i][id]||'';
+  document.getElementById(id).value=data[id]||'';
 
  });
 
- window.scrollTo(0,0);
+ document.getElementById('result').style.display='none';
+
+ window.scrollTo({top:0,behavior:'smooth'});
+
+ alert('Case loaded successfully!');
 
 }
 
 function deleteCase(i){
 
- let cases=JSON.parse(localStorage.getItem('clinicalCases')||'[]');
+ if(!confirm('Are you sure you want to delete this case?'))return;
+
+ const cases=readCases();
 
  cases.splice(i,1);
 
@@ -511,130 +577,301 @@ function deleteCase(i){
  showCases();
 
 }
+
+const rules=[
+
+{
+
+ keys:['chest pain'],
+
+ diagnoses:[
+
+ ['Acute Coronary Syndrome','Consider in ischemic-type chest pain, especially with cardiovascular risk factors.'],
+
+ ['Pulmonary Embolism','Consider with sudden dyspnea, pleuritic pain or thromboembolic risk factors.'],
+
+ ['Pneumonia','Consider with fever, cough and respiratory symptoms.'],
+
+ ['Gastroesophageal Reflux Disease','Consider with burning retrosternal discomfort related to meals.']
+
+ ],
+
+ tests:['ECG','Serial cardiac troponins','Chest X-ray when indicated'],
+
+ management:['Urgent clinical assessment','Assess hemodynamic stability','Follow local emergency protocols']
+
+},
+
+{
+
+ keys:['abdominal pain','stomach pain'],
+
+ diagnoses:[
+
+ ['Acute Appendicitis','Consider with migratory pain and right iliac fossa tenderness.'],
+
+ ['Gastritis','Consider with epigastric discomfort and nausea.'],
+
+ ['Peptic Ulcer Disease','Consider with epigastric pain and relevant history.'],
+
+ ['Biliary Disease','Consider with right upper quadrant pain.'],
+
+ ['Acute Pancreatitis','Consider with severe epigastric pain radiating to the back.']
+
+ ],
+
+ tests:['CBC','Renal function and electrolytes','Liver function tests','Lipase','Abdominal ultrasound when indicated'],
+
+ management:['Assess hydration and vital signs','Analgesia according to clinical assessment','Urgent surgical assessment if indicated']
+
+},
+
+{
+
+ keys:['headache'],
+
+ diagnoses:[
+
+ ['Migraine','Consider with recurrent headache, nausea and photophobia.'],
+
+ ['Tension-Type Headache','Consider with bilateral pressing headache.'],
+
+ ['Cluster Headache','Consider with severe unilateral orbital pain and autonomic symptoms.'],
+
+ ['Meningitis','Consider with fever, neck stiffness and altered consciousness.']
+
+ ],
+
+ tests:['Neurological examination','Fundoscopy when appropriate','Neuroimaging or lumbar puncture when clinically indicated'],
+
+ management:['Assess neurological status','Identify secondary headache red flags','Urgent assessment if red flags are present']
+
+},
+
+{
+
+ keys:['fever'],
+
+ diagnoses:[
+
+ ['Viral Infection','Consider with acute systemic symptoms.'],
+
+ ['Bacterial Infection','Consider according to clinical focus and examination.'],
+
+ ['Urinary Tract Infection','Consider with urinary symptoms.'],
+
+ ['Pneumonia','Consider with cough and respiratory symptoms.']
+
+ ],
+
+ tests:['CBC','CRP when indicated','Urinalysis and culture when indicated','Blood cultures when clinically appropriate'],
+
+ management:['Assess severity and hydration','Identify the source of infection','Treat according to the identified cause']
+
+},['COPD Exacerbation','Consider with known COPD and worsening respiratory symptoms.']
+
+ ],
+
+ tests:['Pulse oximetry','ECG','Chest X-ray','CBC','Blood gas when indicated'],
+
+ management:['Assess airway, breathing and circulation','Monitor oxygen saturation','Urgent assessment for severe respiratory distress']
+
+}
+
+];
+
 function analyzeCase(){
+
  const data=getData();
- const text=(
-  data.complaint+' '+data.hpi+' '+data.ros
- ).toLowerCase();
 
- const rules=[
- {
-  keys:['chest pain'],
-  diagnoses:[
-   ['Acute Coronary Syndrome','Consider in patients with ischemic-type chest pain and cardiovascular risk factors.'],
-   ['Pulmonary Embolism','Consider with sudden dyspnea, pleuritic pain or thromboembolic risk factors.'],
-   ['Pneumonia','Consider with fever, cough and respiratory symptoms.'],
-   ['Gastroesophageal Reflux Disease','Consider with burning retrosternal discomfort related to meals.']
-  ],
-  tests:['ECG','Serial cardiac troponins','Chest X-ray when indicated'],
-  management:['Urgent clinical assessment','Assess hemodynamic stability','Follow local emergency protocols']
- },
- {
-  keys:['abdominal pain','stomach pain'],
-  diagnoses:[
-   ['Acute Appendicitis','Consider with migratory pain and right iliac fossa tenderness.'],
-   ['Gastritis','Consider with epigastric discomfort and nausea.'],
-   ['Peptic Ulcer Disease','Consider with epigastric pain and relevant history.'],
-   ['Biliary Disease','Consider with right upper quadrant pain.'],
-   ['Acute Pancreatitis','Consider with severe epigastric pain radiating to the back.']
-  ],
-  tests:['CBC','Renal function and electrolytes','Liver function tests','Lipase','Abdominal ultrasound when indicated'],
-  management:['Assess hydration and vital signs','Analgesia according to clinical assessment','Urgent surgical assessment if indicated']
- },
- {
-  keys:['headache'],
-  diagnoses:[
-   ['Migraine','Consider with recurrent headache, nausea and photophobia.'],
-   ['Tension-Type Headache','Consider with bilateral pressing headache.'],
-   ['Cluster Headache','Consider with severe unilateral orbital pain and autonomic symptoms.'],
-   ['Meningitis','Consider with fever, neck stiffness and altered consciousness.']
-  ],
-  tests:['Neurological examination','Fundoscopy when appropriate','Neuroimaging or lumbar puncture when clinically indicated'],
-  management:['Assess neurological status','Identify secondary headache red flags','Urgent assessment if red flags are present']
- },
- {
-  keys:['fever'],
-  diagnoses:[
-   ['Viral Infection','Consider with acute systemic symptoms.'],
-   ['Bacterial Infection','Consider according to clinical focus and examination.'],
-   ['Urinary Tract Infection','Consider with urinary symptoms.'],
-   ['Pneumonia','Consider with cough and respiratory symptoms.']
-  ],
-  tests:['CBC','CRP when indicated','Urinalysis and culture when indicated','Blood cultures when clinically appropriate'],
-  management:['Assess severity and hydration','Identify the source of infection','Treat according to the identified cause']
- },
- {
-  keys:['dyspnea','shortness of breath'],
-  diagnoses:[
-   ['Asthma','Consider with episodic wheezing and reversible airflow obstruction.'],
-   ['Pneumonia','Consider with fever, cough and respiratory findings.'],
-   ['Heart Failure','Consider with orthopnea and peripheral edema.'],
-   ['Pulmonary Embolism','Consider with sudden dyspnea and thromboembolic risk factors.'],
-   ['COPD Exacerbation','Consider with known COPD and worsening respiratory symptoms.']
-  ],
-  tests:['Pulse oximetry','ECG','Chest X-ray','CBC','Blood gas when indicated'],
-  management:['Assess airway, breathing and circulation','Monitor oxygen saturation','Urgent assessment for severe respiratory distress']
+ const text=[
+
+ data.complaint,data.hpi,data.ros,
+
+ data.history,data.general,data.cv,
+
+ data.resp,data.abd,data.neuro
+
+ ].join(' ').toLowerCase();
+
+ if(!data.complaint.trim()&&!data.hpi.trim()&&!data.ros.trim()){
+
+  alert('Please enter clinical information first.');
+
+  return;
+
  }
- ];
 
- let selected=rules.find(rule=>
+ const selected=rules.filter(rule=>
+
   rule.keys.some(key=>text.includes(key))
+
  );
 
- let redFlags=[
-  'severe chest pain',
-  'syncope',
-  'loss of consciousness',
-  'severe breathlessness',
-  'hemoptysis',
-  'neck stiffness',
- html+='<li><strong>'+escapeHTML(item[0])+'</strong><p>'+escapeHTML(item[1])+'</p></li>';
-  });
-  html+='</ol>';
+ const redFlags=[
 
-  html+='<h3>Recommended Investigations</h3><ul>';
-  selected.tests.forEach(test=>{
-   html+='<li>'+escapeHTML(test)+'</li>';
-  });
-  html+='</ul>';
+ 'severe chest pain',
 
-  html+='<h3>Initial Management Considerations</h3><ul>';
-  selected.management.forEach(item=>{
-   html+='<li>'+escapeHTML(item)+'</li>';
+ 'syncope',
+
+ 'loss of consciousness',
+
+ 'severe breathlessness',
+
+ 'hemoptysis',
+
+ 'neck stiffness',
+
+ 'sudden severe headache',
+
+ 'gastrointestinal bleeding',
+
+ 'shock'
+
+ ];
+
+ const warnings=redFlags.filter(flag=>text.includes(flag));
+
+ let html='';
+
+ if(!selected.length){
+
+  html+=`
+
+   <h3>Further Clinical Assessment Required</h3>
+
+   <p>No matching predefined clinical pattern was identified.
+
+   This does not exclude serious disease.</p>
+
+  `;
+
+ }else{
+
+  selected.forEach((rule,index)=>{
+
+   html+=`<h3>Clinical Pattern ${index+1}</h3>`;
+
+   html+='<h3>Differential Diagnoses</h3><ol>';
+
+   rule.diagnoses.forEach(item=>{
+
+    html+=`
+
+     <li>
+
+      <strong>${escapeHTML(item[0])}</strong>
+
+      <p>${escapeHTML(item[1])}</p>
+
+     </li>
+
+    `;
+
+   });
+
+   html+='</ol>';
+
+   html+='<h3>Recommended Investigations</h3><ul>';
+
+   rule.tests.forEach(test=>{
+
+    html+=`<li>${escapeHTML(test)}</li>`;
+
+   });
+
+   html+='</ul>';
+
+   html+='<h3>Initial Management Considerations</h3><ul>';
+
+   rule.management.forEach(item=>{
+
+    html+=`<li>${escapeHTML(item)}</li>`;
+
+   });
+
+   html+='</ul><hr>';
+
   });
-  html+='</ul>';
+
  }
 
  html+='<h3>Red Flags</h3>';
 
  if(warnings.length){
-  html+='<p style="color:#b42318"><strong>Potential warning symptoms identified:</strong></p><ul>';
+
+  html+='<div class="warning"><strong>Potential warning symptoms identified:</strong><ul>';
+
   warnings.forEach(item=>{
-   html+='<li>'+escapeHTML(item)+'</li>';
+
+   html+=`<li>${escapeHTML(item)}</li>`;
+
   });
-  html+='</ul><p>Urgent clinical assessment may be required.</p>';
+
+  html+='</ul><p>Urgent clinical assessment may be required.</p></div>';
+
  }else{
+
   html+='<p>No predefined red-flag keywords were detected. Their absence does not exclude an emergency.</p>';
+
  }
 
- html+='<hr><p><strong>Clinical Reasoning:</strong> Differential diagnoses must be evaluated using the complete history, physical examination, risk factors and investigations. This tool does not establish or exclude a diagnosis.</p>';
+ html+=`
+
+ <hr>
+
+ <p><strong>Clinical Reasoning:</strong>
+
+ Differential diagnoses must be evaluated using the complete history,
+
+ physical examination, risk factors and investigations.
+
+ This tool does not establish or exclude a diagnosis.</p>
+
+ `;
 
  document.getElementById('diagnoses').innerHTML=html;
+
  document.getElementById('result').style.display='block';
- document.getElementById('result').scrollIntoView({behavior:'smooth'});
-} 'sudden severe headache',
-  'gastrointestinal bleeding',
-  'shock'
- ];
 
- let warnings=redFlags.filter(flag=>text.includes(flag));
+ document.getElementById('result').scrollIntoView({
 
- let html='';
+  behavior:'smooth'
 
- if(!selected){
-  html+='<h3>Further Clinical Assessment Required</h3>';
-  html+='<p>No matching predefined clinical pattern was identified. This does not exclude serious disease.</p>';
- }else{
-  html+='<h3>Differential Diagnoses</h3>';
-  html+='<ol>';
-  selected.diagnoses.forEach(item=>{
+ });
+
+}
+
+document.getElementById('caseForm').addEventListener('reset',()=>{
+
+ setTimeout(()=>{
+
+  document.getElementById('result').style.display='none';
+
+ },0);
+
+});
+
+showCases();
+
+</script>
+
+</body>
+
+</html>
+
+
+{
+
+ keys:['dyspnea','shortness of breath','breathlessness'],
+
+ diagnoses:[
+
+ ['Asthma','Consider with episodic wheezing and reversible airflow obstruction.'],
+
+ ['Pneumonia','Consider with fever, cough and respiratory findings.'],
+
+ ['Heart Failure','Consider with orthopnea and peripheral edema.'],
+
+ ['Pulmonary Embolism','Consider with sudden dyspnea and thromboembolic risk factors.'],
+  
