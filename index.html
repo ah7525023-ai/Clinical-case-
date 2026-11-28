@@ -1,47 +1,253 @@
+<!DOCTYPE html>
 
-<textarea id="hpi" placeholder="Describe onset, location, character, radiation, associated symptoms, timing and aggravating or relieving factors..."></textarea>
+<html lang="en">
 
-<label>Past Medical History</label>
+<head>
 
-<textarea id="history" placeholder="Previous diseases, operations and hospital admissions..."></textarea>
+<meta charset="UTF-8">
 
-<label>Drug History</label>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<textarea id="drugs" placeholder="Current medications and allergies..."></textarea>
+<title>ClinicalCase Iraq</title>
 
-<label>Physical Examination</label>
+<style>
 
-<textarea id="exam" placeholder="Vital signs and examination findings..."></textarea>
+*{box-sizing:border-box}
 
-<button class="btn" onclick="analyzeCase()">Generate Educational DDx</button>
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#203047}
 
-<div id="result" class="result hidden"></div>
+header{background:#123b62;color:white;padding:25px 18px}
 
-</section>
+header h1{margin:0 0 8px;font-size:27px}
+
+header p{margin:0;color:#d7e7f5}
+
+main{max-width:950px;margin:22px auto;padding:0 14px}
+
+.card{background:white;padding:20px;margin-bottom:16px;border-radius:14px;box-shadow:0 3px 14px #16365312}
+
+h2{font-size:19px;color:#17608c;margin:0 0 17px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+.field{margin-bottom:15px}
+
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
+
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd7e2;border-radius:8px;font-size:15px;background:#fff}
+
+textarea{min-height:85px;resize:vertical}
+
+button{border:0;border-radius:9px;padding:13px 20px;font-size:15px;font-weight:bold;cursor:pointer}
+
+.primary{background:#176b9d;color:white;width:100%}
+
+.secondary{background:#e6eef5;color:#174d72}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+#result{display:none;line-height:1.7;white-space:pre-wrap}
+
+footer{text-align:center;padding:25px;color:#637487;font-size:13px}
+
+@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:23px}.card{padding:16px}}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>ClinicalCase Iraq</h1>
+
+<p>Learn. Analyze. Diagnose. Manage.</p>
+
+</header>
+
+<main>
+
+<div class="card">
+
+<h2>1. Patient Information</h2>
+
+<div class="grid">
+
+<div class="field"><label>Patient Name / Code</label><input id="name" placeholder="Patient name or code"></div>
+
+<div class="field"><label>Age</label><input id="age" type="number" min="0" placeholder="Age"></div>
+
+<div class="field"><label>Sex</label><select id="sex"><option value="">Select sex</option><option>Male</option><option>Female</option></select></div>
+
+<div class="field"><label>Occupation</label><input id="occupation" placeholder="Occupation"></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>2. Presenting Complaint</h2>
+
+<div class="field"><label>Chief Complaint</label><textarea id="complaint" placeholder="Main complaint and duration..."></textarea></div>
+
+<div class="field"><label>History of Present Illness (HPI)</label><textarea id="hpi" placeholder="Onset, location, character, radiation, associated symptoms, timing, severity..."></textarea></div>
+
+</div>
+
+<div class="card">
+
+<h2>3. Medical History</h2>
+
+<div class="field"><label>Past Medical History</label><textarea id="history" placeholder="Previous diseases, operations and hospital admissions..."></textarea></div>
+
+<div class="field"><label>Drug History</label><textarea id="drugs" placeholder="Current medications and doses..."></textarea></div>
+
+<div class="field"><label>Allergies</label><textarea id="allergies" placeholder="Drug and other allergies..."></textarea></div>
+
+<div class="field"><label>Family History</label><textarea id="family" placeholder="Relevant family diseases..."></textarea></div>
+
+<div class="field"><label>Social History</label><textarea id="social" placeholder="Smoking, alcohol, occupation and lifestyle..."></textarea></div>
+
+</div>
+
+<div class="card">
+
+<h2>4. Review of Systems</h2>
+
+<div class="field"><label>General</label><textarea id="general" placeholder="Fever, weight loss, fatigue..."></textarea></div>
+
+<div class="field"><label>Cardiovascular</label><textarea id="cardio" placeholder="Chest pain, palpitations, edema..."></textarea></div>
+
+<div class="field"><label>Respiratory</label><textarea id="resp" placeholder="Cough, dyspnea, sputum..."></textarea></div>
+
+<div class="field"><label>Gastrointestinal</label><textarea id="gi" placeholder="Abdominal pain, vomiting, bowel changes..."></textarea></div>
+
+<div class="field"><label>Neurological</label><textarea id="neuro" placeholder="Headache, weakness, seizures..."></textarea></div>
+<div class="field"><label>Other Systems</label><textarea id="other" placeholder="Other relevant symptoms..."></textarea></div>
+
+</div>
+
+<div class="card">
+
+<h2>5. Physical Examination</h2>
+
+<div class="grid">
+
+<div class="field"><label>Temperature (°C)</label><input id="temp" placeholder="e.g. 37"></div>
+
+<div class="field"><label>Blood Pressure</label><input id="bp" placeholder="e.g. 120/80"></div>
+
+<div class="field"><label>Heart Rate (bpm)</label><input id="hr" placeholder="e.g. 80"></div>
+
+<div class="field"><label>Respiratory Rate</label><input id="rr" placeholder="e.g. 18"></div>
+
+<div class="field"><label>Oxygen Saturation (%)</label><input id="spo2" placeholder="e.g. 98"></div>
+
+<div class="field"><label>Weight (kg)</label><input id="weight" placeholder="Weight"></div>
+
+</div>
+
+<div class="field"><label>General Examination</label><textarea id="generalexam" placeholder="General appearance and findings..."></textarea></div>
+
+<div class="field"><label>Systemic Examination</label><textarea id="exam" placeholder="Cardiovascular, respiratory, abdominal and neurological findings..."></textarea></div>
+
+</div>
+
+<div class="card">
+
+<h2>6. Investigations</h2>
+
+<div class="field"><label>Laboratory Tests</label><textarea id="labs" placeholder="CBC, renal function, liver function..."></textarea></div>
+
+<div class="field"><label>Imaging and Other Tests</label><textarea id="imaging" placeholder="X-ray, ultrasound, CT, ECG..."></textarea></div>
+
+</div>
+
+<div class="card">
+
+<h2>7. Clinical Assessment</h2>
+
+<div class="field"><label>Problem List</label><textarea id="problems" placeholder="List the patient's main clinical problems..."></textarea></div>
+
+<div class="field"><label>Provisional Diagnosis</label><textarea id="diagnosis" placeholder="Your provisional diagnosis..."></textarea></div>
+
+<div class="field"><label>Differential Diagnosis</label><textarea id="differential" placeholder="Other possible diagnoses..."></textarea></div>
+
+<div class="field"><label>Management Plan</label><textarea id="management" placeholder="Further investigations and management plan..."></textarea></div>
+
+</div>
+
+<div class="card">
+
+<h2>8. Case Summary</h2>
+
+<div class="actions">
+
+<button class="primary" onclick="generateSummary()">Generate Case Summary</button>
+
+<button class="secondary" onclick="window.print()">Print / Save PDF</button>
+
+</div>
+
+<div id="result"></div>
+
+</div>
 
 </main>
 
 <footer>
 
-<h3>ClinicalCase</h3>
+ClinicalCase Iraq · Educational purposes only.
 
-<p>Learn. Analyze. Diagnose. Manage.</p>
-
-<p>Educational purposes only — not a substitute for professional medical judgment.</p>
+<br>Not a substitute for professional medical judgment.
 
 </footer>
 
 <script>
 
-function analyzeCase(){
+function generateSummary(){
 
-const age=document.getElementById('age').value;
+const fields=[
 
-const complaint=document.getElementById('complaint').value.trim();
+["Patient Name / Code","name"],["Age","age"],["Sex","sex"],
 
-const hpi=document.getElementById('hpi').value.trim();
+["Occupation","occupation"],["Chief Complaint","complaint"],
 
-const exam=document.getElementById('exam').value.trim();
+["History of Present Illness","hpi"],["Past Medical History","history"],
+
+["Drug History","drugs"],["Allergies","allergies"],
+
+["Family History","family"],["Social History","social"],
+
+["General Review","general"],["Cardiovascular Review","cardio"],
+
+["Respiratory Review","resp"],["Gastrointestinal Review","gi"],
+
+["Neurological Review","neuro"],["Other Systems","other"],
+
+["Temperature","temp"],["Blood Pressure","bp"],
+
+["Heart Rate","hr"],["Respiratory Rate","rr"],
+
+["Oxygen Saturation","spo2"],["Weight","weight"],
+
+["General Examination","generalexam"],["Systemic Examination","exam"],
+
+["Laboratory Tests","labs"],["Imaging","imaging"],
+
+["Problem List","problems"],["Provisional Diagnosis","diagnosis"],
+
+["Differential Diagnosis","differential"],["Management Plan","management"]
+
+];
+
+const complaint=document.getElementById("complaint").value.trim();
+
+const hpi=document.getElementById("hpi").value.trim();
+
+const age=document.getElementById("age").value;
 
 if(!age||!complaint||!hpi){
 
@@ -51,44 +257,29 @@ return;
 
 }
 
-let text=(complaint+" "+hpi+" "+exam).toLowerCase();
+let output="CLINICAL CASE SUMMARY\n";
 
-let diagnoses=[];
+output+="====================\n\n";
 
-if(text.includes("chest pain")){
+fields.forEach(([label,id])=>{
 
-diagnoses=["Acute Coronary Syndrome","Pulmonary Embolism","Pneumonia","Gastroesophageal Reflux Disease","Musculoskeletal Chest Pain"];
+const value=document.getElementById(id).value.trim();
 
-}else if(text.includes("abdominal pain")){
+if(value) output+=label+": "+value+"\n\n";
 
-diagnoses=["Acute Appendicitis","Gastritis","Peptic Ulcer Disease","Biliary Disease","Acute Pancreatitis"];
+});
 
-}else if(text.includes("fever")){
+output+="Educational purposes only. Clinical findings and diagnoses require professional assessment.";
+const result=document.getElementById("result");
 
-diagnoses=["Viral Infection","Bacterial Infection","Urinary Tract Infection","Pneumonia","Malaria (depending on exposure)"];
+result.textContent=output;
 
-}else if(text.includes("headache")){
-
-diagnoses=["Migraine","Tension-Type Headache","Cluster Headache","Meningitis (consider red flags)","Secondary Headache"];
-
-}else if(text.includes("shortness of breath")||text.includes("dyspnea")){
-
-diagnoses=["Asthma","Pneumonia","Heart Failure","Pulmonary Embolism","COPD Exacerbation"];
-
-}else{
-
-diagnoses=["Further clinical assessment is required","Consider common causes based on history","Evaluate important and life-threatening causes"];
+result.style.display="block";
 
 }
 
-let html="<h3>Educational Differential Diagnosis</h3>";
+</script>
 
-html+="<p>Patient: "+age+" years old | "+complaint+"</p><ol>";
+</body>
 
-diagnoses.forEach(d=>html+="<li>"+d+"</li>");
-
-html+="</ol><p><strong>Important:</strong> These are preliminary educational possibilities, not validated diagnostic conclusions. Review vital signs, examination, investigations and clinical red flags before reaching a diagnosis.</p>";
-
-document.getElementById("result").innerHTML=html;
-
-document.getElementById("result").classList.remove("hidden");
+</html>
