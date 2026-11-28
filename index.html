@@ -1,82 +1,84 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang=“en”>
 
 <head>
 
-<meta charset="UTF-8">
+<meta charset=“UTF-8”>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name=“viewport” content=“width=device-width, initial-scale=1.0”>
 
 <title>ClinicalCase | Medical Case Sheet</title>
 
 <style>
 
-:root{—navy:#12304a;—blue:#176b9b;—pale:#eef5f9;—line:#d7e1e8;—ink:#203342;—muted:#617482;—red:#a52b35;—green:#18734a}
+:root{—navy:#17324d;—blue:#2563a6;—pale:#eef4fa;—line:#d8e1ea;—text:#243447;—muted:#64748b;—white:#fff;—red:#b42318;—green:#16794b}
 
 *{box-sizing:border-box}
 
-body{margin:0;background:#f4f7fa;color:var(—ink);font:15px/1.5 Arial,sans-serif}
+body{margin:0;background:#f3f6fa;color:var(—text);font:15px/1.5 -apple-system,BlinkMacSystemFont,”Segoe UI”,Arial,sans-serif}
 
-header{background:var(—navy);color:white;padding:22px 16px}
+header{background:var(—navy);color:white;padding:22px max(18px,calc((100% - 1100px)/2))}
 
-header .wrap,main{max-width:1000px;margin:auto}
+header h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:#d8e6f4}
 
-h1{margin:0;font-size:26px}header p{margin:5px 0 0;color:#d7e8f2}
+main{max-width:1100px;margin:24px auto;padding:0 16px}
 
-main{padding:18px 14px 50px}
+.notice{background:#fff8e8;border:1px solid #f1d69a;border-radius:10px;padding:12px 15px;margin-bottom:18px;color:#6d5015}
 
-.notice{background:#fff8e8;border:1px solid #ead7a8;padding:12px 14px;border-radius:10px;margin-bottom:16px;font-size:13px}
+section{background:white;border:1px solid var(—line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #1b35500a}
 
-.card{background:white;border:1px solid var(—line);border-radius:12px;padding:17px;margin:0 0 15px;box-shadow:0 2px 8px #16324a0a}
+h2{font-size:19px;color:var(—navy);margin:0 0 16px}
 
-h2{font-size:18px;color:var(—navy);margin:0 0 13px;border-bottom:1px solid var(—line);padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
 
-.field{display:flex;flex-direction:column;gap:5px}
+label{font-weight:600;font-size:13px;color:#40546a}
 
-.field.full{grid-column:1/-1}
+input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px 12px;font:inherit;color:var(—text);background:#fff;min-height:44px}
 
-label{font-weight:700;font-size:13px;color:#344b5b}
+textarea{min-height:90px;resize:vertical}
 
-input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd8e1;border-radius:8px;background:#fff;color:var(—ink);font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(—blue)}
 
-textarea{min-height:76px;resize:vertical}
+.full{grid-column:1/-1}
 
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 
-button{border:0;border-radius:8px;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer;background:var(—blue);color:white}
+button{border:0;border-radius:9px;padding:11px 17px;font:600 14px inherit;cursor:pointer;background:var(—blue);color:white}
 
-button.secondary{background:#e7eef3;color:var(—navy)}
+button.secondary{background:#e8eef5;color:#243447}
 
-button.danger{background:#a52b35}
+button.danger{background:#fff0ef;color:var(—red)}
 
-button.green{background:var(—green)}
+button:hover{filter:brightness(.96)}
 
-button:active{transform:translateY(1px)}
+#status{min-height:24px;color:var(—green);font-weight:600}
 
-#status{min-height:24px;color:var(—green);font-weight:700}
+.case-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(—line);padding:12px 0}
 
-.case-item{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(—line);padding:10px;border-radius:8px;margin:8px 0}
+.case-item:first-child{border-top:0}
 
-.case-item small{display:block;color:var(—muted)}
+.case-title{font-weight:700}.case-date{font-size:12px;color:var(—muted)}
 
-.case-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.case-actions{display:flex;gap:7px;flex-wrap:wrap}
 
-.case-buttons button{padding:7px 10px;font-size:12px}
+.case-actions button{padding:7px 10px;font-size:12px}
 
-#result{display:none}
+#result{display:none;background:#f8fbff;border:1px solid #c9dced;border-radius:10px;padding:18px;margin-top:16px}
 
-.result-block{padding:10px 12px;background:var(—pale);border-radius:8px;margin:9px 0}
+#result h3{color:var(—navy);margin:14px 0 6px}#result h3:first-child{margin-top:0}
 
-.warning{background:#fff0ef;border-left:4px solid var(—red);padding:12px;border-radius:6px}
+#result ul{margin:6px 0 12px;padding-left:22px}
 
-footer{text-align:center;color:var(—muted);font-size:12px;padding:25px}
+.small{font-size:12px;color:var(—muted)}
 
-@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:13px}h1{font-size:22px}.case-item{align-items:flex-start;flex-direction:column}}
+footer{text-align:center;color:var(—muted);font-size:12px;padding:20px}
 
-@media print{header,.notice,.actions,#savedCard,footer{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}main{padding:0;max-width:none}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}section{padding:15px}.case-item{align-items:flex-start;flex-direction:column}}
+
+@media print{header,.notice,.actions,#savedSection,footer{display:none!important}body{background:white}main{max-width:none;margin:0;padding:0}section{box-shadow:none;break-inside:avoid}#result{display:block!important}}
 
 </style>
 
@@ -84,118 +86,286 @@ footer{text-align:center;color:var(—muted);font-size:12px;padding:25px}
 
 <body>
 
-<header><div class="wrap"><h1>ClinicalCase</h1><p>Medical Student Clinical Case Sheet</p></div></header>
+<header><h1>ClinicalCase</h1><p>Medical History & Clinical Case Sheet</p></header>
 
 <main>
 
-<div class="notice"><strong>Educational use only.</strong> This form is for learning and documentation practice. It does not replace clinical assessment, supervision, local protocols, or emergency care. Avoid entering identifiable patient information.</div>
+<div class=“notice”><strong>Educational use only.</strong> Do not enter identifiable patient information. This tool does not diagnose, replace clinical judgment, or provide emergency care.</div>
 
-<form id="caseForm">
+<form id=“caseForm”>
 
-<section class="card">
+<section>
 
 <h2>1. Patient Information</h2>
 
-<div class="grid">
+<div class=“grid”>
 
-<div class="field"><label for="patientName">Patient initials / code</label><input id="patientName" name="patientName" placeholder="e.g. P-001"></div>
+<div class=“field”><label for=“patientName”>Patient code / initials</label><input id=“patientName” name=“patientName” placeholder=“e.g. Case 001”></div>
 
-<div class="field"><label for="age">Age</label><input id="age" name="age" type="number" min="0" max="120"></div>
+<div class=“field”><label for=“age”>Age</label><input id=“age” name=“age” type=“number” min=“0” max=“120” placeholder=“Age in years”></div>
 
-<div class="field"><label for="sex">Sex</label><select id="sex" name="sex"><option value="">Select</option><option>Male</option><option>Female</option><option>Other / not recorded</option></select></div>
+<div class=“field”><label for=“sex”>Sex</label><select id=“sex” name=“sex”><option value=“”>Select</option><option>Male</option><option>Female</option><option>Other / not recorded</option></select></div>
 
-<div class="field"><label for="date">Date</label><input id="date" name="date" type="date"></div>
+<div class=“field”><label for=“date”>Date</label><input id=“date” name=“date” type=“date”></div>
 
-<div class="field"><label for="occupation">Occupation</label><input id="occupation" name="occupation"></div>
-
-<div class="field"><label for="source">Source / reliability</label><input id="source" name="source"></div>
-
-</div></section>
-
-<section class="card"><h2>2.
-Presenting Complaint</h2><div class="grid">
-
-<div class="field full"><label for="complaint">Chief complaint (with duration)</label><textarea id="complaint" name="complaint" placeholder="e.g. Chest pain for 2 hours"></textarea></div>
-
-<div class="field full"><label for="hpi">History of Present Illness (HPI)</label><textarea id="hpi" name="hpi" placeholder="Onset, site, character, radiation, severity, timing, aggravating/relieving factors, associated symptoms, progression..."></textarea></div>
-
-</div></section>
-
-<section class="card"><h2>3. Past and Background History</h2><div class="grid">
-
-<div class="field"><label for="medical">Past medical history</label><textarea id="medical" name="medical"></textarea></div>
-
-<div class="field"><label for="surgical">Past surgical history</label><textarea id="surgical" name="surgical"></textarea></div>
-
-<div class="field"><label for="medications">Current medications</label><textarea id="medications" name="medications"></textarea></div>
-
-<div class="field"><label for="allergies">Allergies and reactions</label><textarea id="allergies" name="allergies"></textarea></div>
-
-<div class="field"><label for="family">Family history</label><textarea id="family" name="family"></textarea></div>
-
-<div class="field"><label for="social">Social history (smoking, alcohol, etc.)</label><textarea id="social" name="social"></textarea></div>
-
-</div></section>
-
-<section class="card"><h2>4. Review of Systems</h2><div class="grid">
-
-<div class="field"><label for="general">General</label><textarea id="general" name="general" placeholder="Fever, weight loss, fatigue..."></textarea></div>
-
-<div class="field"><label for="cardio">Cardiovascular</label><textarea id="cardio" name="cardio" placeholder="Chest pain, palpitations, edema..."></textarea></div>
-
-<div class="field"><label for="resp">Respiratory</label><textarea id="resp" name="resp" placeholder="Cough, dyspnea, wheeze, hemoptysis..."></textarea></div>
-
-<div class="field"><label for="gi">Gastrointestinal</label><textarea id="gi" name="gi" placeholder="Pain, nausea, vomiting, bowel changes..."></textarea></div>
-
-<div class="field"><label for="neuro">Neurological</label><textarea id="neuro" name="neuro" placeholder="Headache, weakness, seizures..."></textarea></div>
-
-<div class="field"><label for="otherROS">Other systems</label><textarea id="otherROS" name="otherROS"></textarea></div>
-
-</div></section>
-
-<section class="card"><h2>5. Physical Examination</h2><div class="grid">
-
-<div class="field"><label for="generalExam">General appearance</label><textarea id="generalExam" name="generalExam"></textarea></div>
-
-<div class="field"><label for="systemExam">System examination</label><textarea id="systemExam" name="systemExam"></textarea></div>
-
-<div class="field"><label for="vitals">Vital signs</label><textarea id="vitals" name="vitals" placeholder="BP, HR, RR, temperature, SpO₂, pain score"></textarea></div>
-
-<div class="field"><label for="examOther">Other examination findings</label><textarea id="examOther" name="examOther"></textarea></div>
-
-</div></section>
-
-<section class="card"><h2>6. Investigations and Assessment</h2><div class="grid">
-
-<div class="field"><label for="investigations">Investigations / results</label><textarea id="investigations" name="investigations"></textarea></div>
-
-<div class="field"><label for="diagnosis">Provisional diagnosis</label><textarea id="diagnosis" name="diagnosis"></textarea></div>
-
-<div class="field"><label for="management">Initial management / plan</label><textarea id="management" name="management"></textarea></div>
-
-<div class="field"><label for="reflection">Learning points / reflection</label><textarea id="reflection" name="reflection"></textarea></div>
-
-</div></section>
-
-</form>
-
-<div class="actions">
-
-<button type="button" id="saveBtn" class="green">Save Case</button>
-
-<button type="button" id="ddxBtn">Generate Educational DDx</button>
-
-<button type="button" id="printBtn" class="secondary">Print</button>
-
-<button type="button" id="clearBtn" class="secondary">Clear Form</button>
+<div class=“field”><label for=“occupation”>Occupation</label><input id=“occupation” name=“occupation”></div>
+<div class=“field”><label for=“source”>Source / reliability</label><input id=“source” name=“source” placeholder=“Patient, relative, records…”></div>
 
 </div>
- <div id="status" role="status" aria-live="polite"></div>
 
-<section class="card" id="result"><h2>Educational Differential Diagnosis</h2><div id="resultContent"></div></section>
+</section>
 
-<section class="card" id="savedCard"><h2>Saved Cases (this browser only)</h2><div id="savedCases"></div></section>
+<section>
+
+<h2>2. Presenting Complaint & History of Presenting Illness</h2>
+
+<div class=“grid”>
+
+<div class=“field full”><label for=“complaint”>Chief complaint (with duration)</label><textarea id=“complaint” name=“complaint” placeholder=“Main symptom and duration”></textarea></div>
+
+<div class=“field full”><label for=“hpi”>History of presenting illness (HPI)</label><textarea id=“hpi” name=“hpi” placeholder=“Onset, site, character, radiation, associated symptoms, timing, exacerbating/relieving factors, severity…”></textarea></div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>3. Past History</h2>
+
+<div class=“grid”>
+
+<div class=“field”><label for=“medicalHistory”>Past medical history</label><textarea id=“medicalHistory” name=“medicalHistory” placeholder=“Chronic illnesses, previous admissions…”></textarea></div>
+
+<div class=“field”><label for=“surgicalHistory”>Past surgical history</label><textarea id=“surgicalHistory” name=“surgicalHistory”></textarea></div>
+
+<div class=“field”><label for=“medications”>Medications</label><textarea id=“medications” name=“medications”></textarea></div>
+
+<div class=“field”><label for=“allergies”>Allergies</label><textarea id=“allergies” name=“allergies”></textarea></div>
+
+<div class=“field”><label for=“familyHistory”>Family history</label><textarea id=“familyHistory” name=“familyHistory”></textarea></div>
+
+<div class=“field”><label for=“socialHistory”>Social history</label><textarea id=“socialHistory” name=“socialHistory” placeholder=“Smoking, alcohol, living situation, activity…”></textarea></div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>4. Review of Systems</h2>
+
+<div class=“field”><label for=“ros”>Review of systems (ROS)</label><textarea id=“ros” name=“ros” placeholder=“General, cardiovascular, respiratory, gastrointestinal, genitourinary, neurological, musculoskeletal, skin…”></textarea></div>
+
+</section>
+
+<section>
+
+<h2>5. Physical Examination</h2>
+
+<div class=“grid”>
+
+<div class=“field”><label for=“generalExam”>General examination</label><textarea id=“generalExam” name=“generalExam”></textarea></div>
+
+<div class=“field”><label for=“systemExam”>Systemic examination</label><textarea id=“systemExam” name=“systemExam” placeholder=“CVS, respiratory, abdominal, neurological…”></textarea></div>
+
+<div class=“field”><label for=“vitals”>Vital signs</label><textarea id=“vitals” name=“vitals” placeholder=“BP, HR, RR, temperature, SpO₂, pain score”></textarea></div>
+
+<div class=“field”><label for=“otherExam”>Other examination findings</label><textarea id=“otherExam” name=“otherExam”></textarea></div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>6. Investigations and Assessment</h2>
+
+<div class=“grid”>
+
+<div class=“field”><label for=“investigations”>Investigations / results</label><textarea id=“investigations” name=“investigations”></textarea></div>
+
+<div class=“field”><label for=“diagnosis”>Provisional diagnosis</label><textarea id=“diagnosis” name=“diagnosis”></textarea></div>
+
+<div class=“field”><label for=“management”>Initial management / plan</label><textarea id=“management” name=“management”></textarea></div>
+
+<div class=“field”><label for=“learning”>Learning points / reflection</label><textarea id=“learning” name=“learning”></textarea></div>
+
+</div>
+
+</section>
+
+<div class=“actions”>
+
+<button type=“button” id=“saveBtn”>Save Case</button>
+
+<button type=“button” id=“ddxBtn”>Generate Educational DDx</button>
+
+<button type=“button” id=“printBtn” class=“secondary”>Print</button>
+
+<button type=“reset” id=“clearBtn” class=“danger”>Clear Form</button>
+
+</div>
+
+<div id=“status” role=“status” aria-live=“polite”></div>
+
+<div id=“result”></div>
+(function(){
+
+‘use strict’;
+
+const STORAGE_KEY=‘clinicalcase_saved_cases_v1’;
+
+const form=document.getElementById(‘caseForm’);
+
+const statusEl=document.getElementById(‘status’);
+
+const resultEl=document.getElementById(‘result’);
+
+const fields=Array.from(form.querySelectorAll(‘input,textarea,select’)).filter(el=>el.name);
+
+function getData(){const data={};fields.forEach(el=>data[el.name]=el.value.trim());return data;}
+
+function setData(data){fields.forEach(el=>{el.value=data[el.name]||’’;});}
+
+function readCases(){try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||’[]’);return Array.isArray(value)?value:[];}catch(e){return [];}}
+
+function writeCases(cases){localStorage.setItem(STORAGE_KEY,JSON.stringify(cases));}
+
+function say(message,isError){statusEl.textContent=message;statusEl.style.color=isError?’#b42318’:’#16794b’;}
+
+function escapeHTML(value){return String(value||’’).replace(/[&<>”’]/g,ch=>({‘&’:’&amp;’,’<‘:’&lt;’,’>’:’&gt;’,’”’:’&quot;’,”’”:’&#39;’}[ch]));}
+
+function saveCase(){
+
+ const data=getData();
+
+ if(!data.complaint&&!data.hpi&&!data.patientName){say(‘Enter at least a patient code, chief complaint, or HPI before saving.’,true);return;}
+
+ const cases=readCases();
+
+ const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now());
+
+ cases.unshift({id,createdAt:new Date().toISOString(),data});
+
+ try{writeCases(cases);renderCases();say(‘Case saved on this browser.’);}
+
+ catch(e){say(‘Could not save. Browser storage may be full or disabled.’,true);}
+
+}
+
+function renderCases(){
+
+ const host=document.getElementById(‘savedCases’);const cases=readCases();
+
+ if(!cases.length){host.innerHTML=‘<p class=“small”>No cases saved yet.</p>’;return;}
+
+ host.innerHTML=cases.map(item=>{
+
+  const d=item.data||{};const title=d.patientName||d.complaint||’Untitled case’;
+
+  const date=new Date(item.createdAt||Date.now()).toLocaleString();
+
+  return ‘<div class=“case-item”><div><div class=“case-title”>’+escapeHTML(title)+’</div><div class=“case-date”>’+escapeHTML(date)+’</div></div><div class=“case-actions”><button type=“button” data-action=“open” data-id=“’+escapeHTML(item.id)+’”>Open</button><button type=“button” class=“danger” data-action=“delete” data-id=“’+escapeHTML(item.id)+’”>Delete</button></div></div>’;
+
+ }).join(‘’);
+
+}
+
+function generateDDx(){
+
+ const d=getData();const text=[d.complaint,d.hpi,d.ros,d.vitals].join(‘ ‘).toLowerCase();
+
+ if(!text.trim()){say(‘Enter the chief complaint or HPI first.’,true);return;}
+
+ const patterns=[
+
+  {keys:[‘chest pain’,’chest tightness’],title:’Chest pain – important differential diagnoses’,items:[‘Acute coronary syndrome’,’Pulmonary embolism’,’Aortic dissection’,’Pneumothorax’,’Pneumonia / pleurisy’,’Gastro-oesophageal reflux or musculoskeletal pain’],tests:[‘ECG and serial troponins as clinically indicated’,’Vital signs and oxygen saturation’,’Chest X-ray when indicated’,’Assess thromboembolic and cardiovascular risk’]},
+
+  {keys:[‘shortness of breath’,’breathlessness’,’dyspnea’,’dyspnoea’],title:’Dyspnea – important differential diagnoses’,items:[‘Asthma or COPD exacerbation’,’Pneumonia’,’Heart failure’,’Pulmonary embolism’,’Pneumothorax’,’Anemia’],tests:[‘Pulse oximetry and vital signs’,’ECG and chest X-ray as indicated’,’CBC’,’Blood gas or other tests according to severity’]},
+
+  {keys:[‘abdominal pain’,’stomach pain’,’epigastric pain’],title:’Abdominal pain – important differential diagnoses’,items:[‘Gastroenteritis’,’Appendicitis’,’Biliary disease’,’Peptic ulcer disease’,’Pancreatitis’,’Urinary or renal pathology’,’Bowel obstruction or ischemia depending on presentation’],tests:[‘Focused abdominal examination’,’CBC, renal profile and liver tests as indicated’,’Urinalysis’,’Pregnancy test when relevant’,’Ultrasound or CT according to clinical assessment’]},
+ 
+</form>
+
+<section id=“savedSection”>
+
+<h2>Saved Cases <span class=“small”>(this browser only)</span></h2>
+
+<div id=“savedCases”><p class=“small”>No cases saved yet.</p></div>
+
+</section>
 
 </main>
 
-<footer>ClinicalCase • Educational tool • Data is stored locally in this browser</footer>
+<footer>ClinicalCase · Educational tool · Cases are stored locally in this browser on this device.</footer>
+
+<script>
+ {keys:[‘headache’,’migraine’],title:’Headache – important differential diagnoses’,items:[‘Primary headache (migraine or tension-type)’,’Medication-related headache’,’Meningitis / encephalitis’,’Intracranial hemorrhage’,’Raised intracranial pressure’,’Temporal arteritis in an appropriate age group’],tests:[‘Neurological examination and vital signs’,’Assess red flags and onset pattern’,’Neuroimaging or lumbar puncture only when clinically indicated’]},
+
+  {keys:[‘fever’,’febrile’,’temperature’],title:’Fever – important differential diagnoses’,items:[‘Viral infection’,’Respiratory infection / pneumonia’,’Urinary tract infection’,’Gastrointestinal infection’,’Skin or soft-tissue infection’,’Sepsis, depending on clinical condition’],tests:[‘Vital signs and assessment for sepsis’,’CBC and inflammatory markers when indicated’,’Urinalysis / culture according to symptoms’,’Cultures and imaging based on suspected source’]},
+
+  {keys:[‘cough’,’sputum’,’hemoptysis’],title:’Cough – important differential diagnoses’,items:[‘Viral upper respiratory infection’,’Pneumonia’,’Asthma’,’COPD’,’Tuberculosis when risk factors or prolonged symptoms are present’,’Pulmonary embolism or malignancy in appropriate contexts’],tests:[‘Oxygen saturation and respiratory examination’,’Chest X-ray when indicated’,’CBC or sputum testing based on presentation’]}
+
+ ];
+
+ const matches=patterns.filter(p=>p.keys.some(k=>text.includes(k)));
+
+ const redFlags=[‘severe chest pain’,’syncope’,’loss of consciousness’,’severe breathlessness’,’hemoptysis’,’neck stiffness’,’sudden severe headache’,’gastrointestinal bleeding’,’shock’,’confusion’,’blue lips’,’one-sided weakness’];
+
+ const warnings=redFlags.filter(flag=>text.includes(flag));
+
+ let html=‘’;
+
+ if(matches.length){
+
+  matches.forEach(m=>{html+=‘<h3>’+escapeHTML(m.title)+’</h3><strong>Possible diagnoses to consider</strong><ul>’+m.items.map(x=>’<li>’+escapeHTML(x)+’</li>’).join(‘’)+’</ul><strong>Possible assessment / investigations</strong><ul>’+m.tests.map(x=>’<li>’+escapeHTML(x)+’</li>’).join(‘’)+’</ul>’;});
+
+ }else{
+
+  html+=‘<h3>Further clinical assessment required</h3><p>No matching predefined symptom pattern was identified. This does not exclude serious disease. Build the differential from the full history, examination, risk factors and investigations.</p>’;
+
+ }
+
+ html+=‘<h3>Red flags</h3>’;
+
+ if(warnings.length){html+=‘<p><strong>Potential warning symptoms entered:</strong></p><ul>’+warnings.map(x=>’<li>’+escapeHTML(x)+’</li>’).join(‘’)+’</ul><p><strong>Urgent in-person clinical assessment may be required.</strong></p>’;}
+
+ else{html+=‘<p>No predefined red-flag keywords were detected in the entered text. Their absence does not rule out an emergency.</p>’;}
+
+ html+=‘<hr><p class=“small”><strong>Clinical reasoning:</strong> These are educational prompts, not a diagnosis or a validated clinical decision rule. Differential diagnoses must be evaluated using the complete history, examination, patient context and appropriate investigations.</p>’;
+
+ resultEl.innerHTML=html;resultEl.style.display=‘block’;resultEl.scrollIntoView({behavior:’smooth’,block:’start’});say(‘Educational differential generated.’);
+
+}
+
+document.getElementById(‘saveBtn’).addEventListener(‘click’,saveCase);
+
+document.getElementById(‘ddxBtn’).addEventListener(‘click’,generateDDx);
+
+document.getElementById(‘printBtn’).addEventListener(‘click’,()=>window.print());
+
+form.addEventListener(‘reset’,()=>{setTimeout(()=>{resultEl.style.display=‘none’;resultEl.innerHTML=‘’;say(‘Form cleared.’);},0);});
+
+document.getElementById(‘savedCases’).addEventListener(‘click’,event=>{
+
+ const button=event.target.closest(‘button[data-action]’);if(!button)return;
+
+ const id=button.dataset.id;const cases=readCases();const item=cases.find(x=>x.id===id);if(!item)return;
+
+ if(button.dataset.action===‘open’){setData(item.data||{});resultEl.style.display=‘none’;say(‘Saved case opened.’);window.scrollTo({top:0,behavior:’smooth’});}
+
+ if(button.dataset.action===‘delete’){if(!confirm(‘Delete this saved case?’))return;writeCases(cases.filter(x=>x.
+ id!==id));renderCases();say(‘Saved case deleted.’);}
+
+});
+
+renderCases();
+
+})();
+
+</script>
+
+</body>
+
+</html> 
