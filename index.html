@@ -6,13 +6,13 @@
 
 <meta charset=“UTF-8”>
 
-<meta name=“viewport” content=“width=device-width, initial-scale=1.0”>
+<meta name=“viewport” content=“width=device-width, initial-scale=1”>
 
 <title>ClinicalCase | Medical Case Sheet</title>
 
 <style>
 
-:root{—navy:#17324d;—blue:#2563a6;—pale:#eef4fa;—line:#d8e1ea;—text:#243447;—muted:#64748b;—white:#fff;—red:#b42318;—green:#16794b}
+:root{—navy:#17324d;—blue:#2563a6;—line:#d8e1ea;—text:#243447;—muted:#64748b;—red:#b42318;—green:#16794b}
 
 *{box-sizing:border-box}
 
@@ -20,7 +20,9 @@ body{margin:0;background:#f3f6fa;color:var(—text);font:15px/1.5 -apple-system,
 
 header{background:var(—navy);color:white;padding:22px max(18px,calc((100% - 1100px)/2))}
 
-header h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:#d8e6f4}
+header h1{margin:0;font-size:26px}
+
+header p{margin:4px 0 0;color:#d8e6f4}
 
 main{max-width:1100px;margin:24px auto;padding:0 16px}
 
@@ -36,7 +38,7 @@ h2{font-size:19px;color:var(—navy);margin:0 0 16px}
 
 label{font-weight:600;font-size:13px;color:#40546a}
 
-input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px 12px;font:inherit;color:var(—text);background:#fff;min-height:44px}
+input,textarea,select{display:block;width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px 12px;font:inherit;color:var(—text);background:white;min-height:44px;pointer-events:auto}
 
 textarea{min-height:90px;resize:vertical}
 
@@ -46,21 +48,19 @@ input:focus,textarea:focus,select:focus{outline:2px solid #bfdbfe;border-color:v
 
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 
-button{border:0;border-radius:9px;padding:11px 17px;font:600 14px inherit;cursor:pointer;background:var(—blue);color:white}
+button{border:0;border-radius:9px;padding:11px 17px;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,”Segoe UI”,Arial,sans-serif;cursor:pointer;background:var(—blue);color:white}
 
 button.secondary{background:#e8eef5;color:#243447}
 
 button.danger{background:#fff0ef;color:var(—red)}
 
-button:hover{filter:brightness(.96)}
-
 #status{min-height:24px;color:var(—green);font-weight:600}
 
 .case-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(—line);padding:12px 0}
 
-.case-item:first-child{border-top:0}
+.case-title{font-weight:700}
 
-.case-title{font-weight:700}.case-date{font-size:12px;color:var(—muted)}
+.case-date,.small{font-size:12px;color:var(—muted)}
 
 .case-actions{display:flex;gap:7px;flex-wrap:wrap}
 
@@ -68,11 +68,11 @@ button:hover{filter:brightness(.96)}
 
 #result{display:none;background:#f8fbff;border:1px solid #c9dced;border-radius:10px;padding:18px;margin-top:16px}
 
-#result h3{color:var(—navy);margin:14px 0 6px}#result h3:first-child{margin-top:0}
+#result h3{color:var(—navy);margin:14px 0 6px}
+
+#result h3:first-child{margin-top:0}
 
 #result ul{margin:6px 0 12px;padding-left:22px}
-
-.small{font-size:12px;color:var(—muted)}
 
 footer{text-align:center;color:var(—muted);font-size:12px;padding:20px}
 
@@ -86,30 +86,20 @@ footer{text-align:center;color:var(—muted);font-size:12px;padding:20px}
 
 <body>
 
-<header><h1>ClinicalCase</h1><p>Medical History & Clinical Case Sheet</p></header>
+<header>
+
+<h1>ClinicalCase</h1>
+
+<p>Medical History &amp; Clinical Case Sheet</p>
+
+</header>
 
 <main>
 
 <div class=“notice”><strong>Educational use only.</strong> Do not enter identifiable patient information. This tool does not diagnose, replace clinical judgment, or provide emergency care.</div>
 
 <form id=“caseForm”>
-
-<section>
-
-<h2>1. Patient Information</h2>
-
-<div class=“grid”>
-
-<div class=“field”><label for=“patientName”>Patient code / initials</label><input id=“patientName” name=“patientName” placeholder=“e.g. Case 001”></div>
-
-<div class=“field”><label for=“age”>Age</label><input id=“age” name=“age” type=“number” min=“0” max=“120” placeholder=“Age in years”></div>
-
-<div class=“field”><label for=“sex”>Sex</label><select id=“sex” name=“sex”><option value=“”>Select</option><option>Male</option><option>Female</option><option>Other / not recorded</option></select></div>
-
-<div class=“field”><label for=“date”>Date</label><input id=“date” name=“date” type=“date”></div>
-
-<div class=“field”><label for=“occupation”>Occupation</label><input id=“occupation” name=“occupation”></div>
-<div class=“field”><label for=“source”>Source / reliability</label><input id=“source” name=“source” placeholder=“Patient, relative, records…”></div>
+<div class=“field”><label for=“source”>Source / reliability</label><input id=“source” name=“source” type=“text” placeholder=“Patient, relative, records…”></div>
 
 </div>
 
@@ -117,7 +107,7 @@ footer{text-align:center;color:var(—muted);font-size:12px;padding:20px}
 
 <section>
 
-<h2>2. Presenting Complaint & History of Presenting Illness</h2>
+<h2>2. Presenting Complaint &amp; History of Presenting Illness</h2>
 
 <div class=“grid”>
 
@@ -203,89 +193,14 @@ footer{text-align:center;color:var(—muted);font-size:12px;padding:20px}
 
 <button type=“button” id=“printBtn” class=“secondary”>Print</button>
 
-<button type=“reset” id=“clearBtn” class=“danger”>Clear Form</button>
+<button type=“reset” class=“danger”>Clear Form</button>
 
 </div>
 
 <div id=“status” role=“status” aria-live=“polite”></div>
 
 <div id=“result”></div>
-(function(){
 
-‘use strict’;
-
-const STORAGE_KEY=‘clinicalcase_saved_cases_v1’;
-
-const form=document.getElementById(‘caseForm’);
-
-const statusEl=document.getElementById(‘status’);
-
-const resultEl=document.getElementById(‘result’);
-
-const fields=Array.from(form.querySelectorAll(‘input,textarea,select’)).filter(el=>el.name);
-
-function getData(){const data={};fields.forEach(el=>data[el.name]=el.value.trim());return data;}
-
-function setData(data){fields.forEach(el=>{el.value=data[el.name]||’’;});}
-
-function readCases(){try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||’[]’);return Array.isArray(value)?value:[];}catch(e){return [];}}
-
-function writeCases(cases){localStorage.setItem(STORAGE_KEY,JSON.stringify(cases));}
-
-function say(message,isError){statusEl.textContent=message;statusEl.style.color=isError?’#b42318’:’#16794b’;}
-
-function escapeHTML(value){return String(value||’’).replace(/[&<>”’]/g,ch=>({‘&’:’&amp;’,’<‘:’&lt;’,’>’:’&gt;’,’”’:’&quot;’,”’”:’&#39;’}[ch]));}
-
-function saveCase(){
-
- const data=getData();
-
- if(!data.complaint&&!data.hpi&&!data.patientName){say(‘Enter at least a patient code, chief complaint, or HPI before saving.’,true);return;}
-
- const cases=readCases();
-
- const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now());
-
- cases.unshift({id,createdAt:new Date().toISOString(),data});
-
- try{writeCases(cases);renderCases();say(‘Case saved on this browser.’);}
-
- catch(e){say(‘Could not save. Browser storage may be full or disabled.’,true);}
-
-}
-
-function renderCases(){
-
- const host=document.getElementById(‘savedCases’);const cases=readCases();
-
- if(!cases.length){host.innerHTML=‘<p class=“small”>No cases saved yet.</p>’;return;}
-
- host.innerHTML=cases.map(item=>{
-
-  const d=item.data||{};const title=d.patientName||d.complaint||’Untitled case’;
-
-  const date=new Date(item.createdAt||Date.now()).toLocaleString();
-
-  return ‘<div class=“case-item”><div><div class=“case-title”>’+escapeHTML(title)+’</div><div class=“case-date”>’+escapeHTML(date)+’</div></div><div class=“case-actions”><button type=“button” data-action=“open” data-id=“’+escapeHTML(item.id)+’”>Open</button><button type=“button” class=“danger” data-action=“delete” data-id=“’+escapeHTML(item.id)+’”>Delete</button></div></div>’;
-
- }).join(‘’);
-
-}
-
-function generateDDx(){
-
- const d=getData();const text=[d.complaint,d.hpi,d.ros,d.vitals].join(‘ ‘).toLowerCase();
-
- if(!text.trim()){say(‘Enter the chief complaint or HPI first.’,true);return;}
-
- const patterns=[
-
-  {keys:[‘chest pain’,’chest tightness’],title:’Chest pain – important differential diagnoses’,items:[‘Acute coronary syndrome’,’Pulmonary embolism’,’Aortic dissection’,’Pneumothorax’,’Pneumonia / pleurisy’,’Gastro-oesophageal reflux or musculoskeletal pain’],tests:[‘ECG and serial troponins as clinically indicated’,’Vital signs and oxygen saturation’,’Chest X-ray when indicated’,’Assess thromboembolic and cardiovascular risk’]},
-
-  {keys:[‘shortness of breath’,’breathlessness’,’dyspnea’,’dyspnoea’],title:’Dyspnea – important differential diagnoses’,items:[‘Asthma or COPD exacerbation’,’Pneumonia’,’Heart failure’,’Pulmonary embolism’,’Pneumothorax’,’Anemia’],tests:[‘Pulse oximetry and vital signs’,’ECG and chest X-ray as indicated’,’CBC’,’Blood gas or other tests according to severity’]},
-
-  {keys:[‘abdominal pain’,’stomach pain’,’epigastric pain’],title:’Abdominal pain – important differential diagnoses’,items:[‘Gastroenteritis’,’Appendicitis’,’Biliary disease’,’Peptic ulcer disease’,’Pancreatitis’,’Urinary or renal pathology’,’Bowel obstruction or ischemia depending on presentation’],tests:[‘Focused abdominal examination’,’CBC, renal profile and liver tests as indicated’,’Urinalysis’,’Pregnancy test when relevant’,’Ultrasound or CT according to clinical assessment’]},
- 
 </form>
 
 <section id=“savedSection”>
@@ -301,11 +216,156 @@ function generateDDx(){
 <footer>ClinicalCase · Educational tool · Cases are stored locally in this browser on this device.</footer>
 
 <script>
- {keys:[‘headache’,’migraine’],title:’Headache – important differential diagnoses’,items:[‘Primary headache (migraine or tension-type)’,’Medication-related headache’,’Meningitis / encephalitis’,’Intracranial hemorrhage’,’Raised intracranial pressure’,’Temporal arteritis in an appropriate age group’],tests:[‘Neurological examination and vital signs’,’Assess red flags and onset pattern’,’Neuroimaging or lumbar puncture only when clinically indicated’]},
+ 
+<section>
 
-  {keys:[‘fever’,’febrile’,’temperature’],title:’Fever – important differential diagnoses’,items:[‘Viral infection’,’Respiratory infection / pneumonia’,’Urinary tract infection’,’Gastrointestinal infection’,’Skin or soft-tissue infection’,’Sepsis, depending on clinical condition’],tests:[‘Vital signs and assessment for sepsis’,’CBC and inflammatory markers when indicated’,’Urinalysis / culture according to symptoms’,’Cultures and imaging based on suspected source’]},
+<h2>1. Patient Information</h2>
 
-  {keys:[‘cough’,’sputum’,’hemoptysis’],title:’Cough – important differential diagnoses’,items:[‘Viral upper respiratory infection’,’Pneumonia’,’Asthma’,’COPD’,’Tuberculosis when risk factors or prolonged symptoms are present’,’Pulmonary embolism or malignancy in appropriate contexts’],tests:[‘Oxygen saturation and respiratory examination’,’Chest X-ray when indicated’,’CBC or sputum testing based on presentation’]}
+<div class=“grid”>
+
+<div class=“field”><label for=“patientName”>Patient code / initials</label><input id=“patientName” name=“patientName” type=“text” placeholder=“e.g. Case 001”></div>
+
+<div class=“field”><label for=“age”>Age</label><input id=“age” name=“age” type=“number” min=“0” max=“120” placeholder=“Age in years”></div>
+
+<div class=“field”><label for=“sex”>Sex</label><select id=“sex” name=“sex”><option value=“”>Select</option><option>Male</option><option>Female</option><option>Other / not recorded</option></select></div>
+
+<div class=“field”><label for=“date”>Date</label><input id=“date” name=“date” type=“date”></div>
+
+<div class=“field”><label for=“occupation”>Occupation</label><input id=“occupation” name=“occupation” type=“text”></div>
+(function(){
+
+‘use strict’;
+
+const STORAGE_KEY=‘clinicalcase_saved_cases_v1’;
+
+const form=document.getElementById(‘caseForm’);
+
+const statusEl=document.getElementById(‘status’);
+
+const resultEl=document.getElementById(‘result’);
+
+const fields=Array.from(form.querySelectorAll(‘input,textarea,select’)).filter(el=>el.name);
+
+function getData(){
+
+ const data={};
+
+ fields.forEach(el=>data[el.name]=el.value.trim());
+
+ return data;
+
+}
+
+function setData(data){
+
+ fields.forEach(el=>{el.value=data[el.name]||’’;});
+
+}
+
+function readCases(){
+
+ try{
+
+  const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||’[]’);
+
+  return Array.isArray(value)?value:[];
+
+ }catch(e){return [];}
+
+}
+
+function writeCases(cases){
+
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(cases));
+
+}
+
+function say(message,isError){
+
+ statusEl.textContent=message;
+
+ statusEl.style.color=isError?’#b42318’:’#16794b’;
+
+}
+
+function escapeHTML(value){
+
+ return String(value||’’).replace(/[&<>”’]/g,ch=>({‘&’:’&amp;’,’<‘:’&lt;’,’>’:’&gt;’,’”’:’&quot;’,”’”:’&#39;’}[ch]));
+
+}
+
+function saveCase(){
+
+ const data=getData();
+
+ if(!data.complaint&&!data.hpi&&!data.patientName){
+
+  say(‘Enter a patient code, chief complaint, or HPI before saving.’,true);
+
+  return;
+
+ }
+
+ const cases=readCases();
+
+ const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now());
+
+ cases.unshift({id,createdAt:new Date().toISOString(),data});
+
+ try{
+
+  writeCases(cases);
+
+  renderCases();
+
+  say(‘Case saved on this browser.’);
+
+ }catch(e){
+
+  say(‘Could not save. Browser storage may be disabled.’,true);
+
+ }
+
+}
+
+function renderCases(){
+
+ const host=document.getElementById(‘savedCases’);
+
+ const cases=readCases();
+
+ if(!cases.length){
+
+  host.innerHTML=‘<p class=“small”>No cases saved yet.</p>’;
+
+  return;
+
+ }
+
+ host.innerHTML=cases.map(item=>{
+
+  const d=item.data||{};
+
+  const title=d.patientName||d.complaint||’Untitled case’;
+
+  const date=new Date(item.createdAt||Date.now()).toLocaleString();
+
+  return ‘<div class=“case-item”><div><div class=“case-title”>’+escapeHTML(title)+’</div><div class=“case-date”>’+escapeHTML(date)+’</div></div><div class=“case-actions”><button type=“button” data-action=“open” data-id=“’+escapeHTML(item.id)+’”>Open</button><button type=“button” class=“danger” data-action=“delete” data-id=“’+escapeHTML(item.id)+’”>Delete</button></div></div>’;
+
+ }).join(‘’);
+
+}
+
+function generateDDx(){
+
+ const d=getData();
+
+ const text=[d.complaint,d.hpi,d.ros,d.vitals].join(‘ ‘).toLowerCase();
+{keys:[‘headache’,’migraine’],title:’Headache – important differential diagnoses’,items:[‘Primary headache (migraine or tension-type)’,’Medication-related headache’,’Meningitis / encephalitis’,’Intracranial hemorrhage’,’Raised intracranial pressure’,’Temporal arteritis in an appropriate age group’],tests:[‘Neurological examination and vital signs’,’Assess red flags and onset pattern’,’Neuroimaging or lumbar puncture only when clinically indicated’]},
+
+ {keys:[‘fever’,’febrile’,’temperature’],title:’Fever – important differential diagnoses’,items:[‘Viral infection’,’Respiratory infection / pneumonia’,’Urinary tract infection’,’Gastrointestinal infection’,’Skin or soft-tissue infection’,’Sepsis, depending on clinical condition’],tests:[‘Vital signs and assessment for sepsis’,’CBC and inflammatory markers when indicated’,’Urinalysis / culture according to symptoms’,’Cultures and imaging based on suspected source’]},
+
+ {keys:[‘cough’,’sputum’,’hemoptysis’],title:’Cough – important differential diagnoses’,items:[‘Viral upper respiratory infection’,’Pneumonia’,’Asthma’,’COPD’,’Tuberculosis when risk factors or prolonged symptoms are present’,’Pulmonary embolism or malignancy in appropriate contexts’],tests:[‘Oxygen saturation and respiratory examination’,’Chest X-ray when indicated’,’CBC or sputum testing based on presentation’]}
 
  ];
 
@@ -319,7 +379,11 @@ function generateDDx(){
 
  if(matches.length){
 
-  matches.forEach(m=>{html+=‘<h3>’+escapeHTML(m.title)+’</h3><strong>Possible diagnoses to consider</strong><ul>’+m.items.map(x=>’<li>’+escapeHTML(x)+’</li>’).join(‘’)+’</ul><strong>Possible assessment / investigations</strong><ul>’+m.tests.map(x=>’<li>’+escapeHTML(x)+’</li>’).join(‘’)+’</ul>’;});
+  matches.forEach(m=>{
+
+   html+=‘<h3>’+escapeHTML(m.title)+’</h3><strong>Possible diagnoses to consider</strong><ul>’+m.items.map(x=>’<li>’+escapeHTML(x)+’</li>’).join(‘’)+’</ul><strong>Possible assessment / investigations</strong><ul>’+m.tests.map(x=>’<li>’+escapeHTML(x)+’</li>’).join(‘’)+’</ul>’;
+
+  });
 
  }else{
 
@@ -329,13 +393,25 @@ function generateDDx(){
 
  html+=‘<h3>Red flags</h3>’;
 
- if(warnings.length){html+=‘<p><strong>Potential warning symptoms entered:</strong></p><ul>’+warnings.map(x=>’<li>’+escapeHTML(x)+’</li>’).join(‘’)+’</ul><p><strong>Urgent in-person clinical assessment may be required.</strong></p>’;}
+ if(warnings.length){
 
- else{html+=‘<p>No predefined red-flag keywords were detected in the entered text. Their absence does not rule out an emergency.</p>’;}
+  html+=‘<p><strong>Potential warning symptoms entered:</strong></p><ul>’+warnings.map(x=>’<li>’+escapeHTML(x)+’</li>’).join(‘’)+’</ul><p><strong>Urgent in-person clinical assessment may be required.</strong></p>’;
+
+ }else{
+
+  html+=‘<p>No predefined red-flag keywords were detected. Their absence does not rule out an emergency.</p>’;
+
+ }
 
  html+=‘<hr><p class=“small”><strong>Clinical reasoning:</strong> These are educational prompts, not a diagnosis or a validated clinical decision rule. Differential diagnoses must be evaluated using the complete history, examination, patient context and appropriate investigations.</p>’;
 
- resultEl.innerHTML=html;resultEl.style.display=‘block’;resultEl.scrollIntoView({behavior:’smooth’,block:’start’});say(‘Educational differential generated.’);
+ resultEl.innerHTML=html;
+
+ resultEl.style.display=‘block’;
+
+ resultEl.scrollIntoView({behavior:’smooth’,block:’start’});
+
+ say(‘Educational differential generated.’);
 
 }
 
@@ -345,18 +421,55 @@ document.getElementById(‘ddxBtn’).addEventListener(‘click’,generateDDx);
 
 document.getElementById(‘printBtn’).addEventListener(‘click’,()=>window.print());
 
-form.addEventListener(‘reset’,()=>{setTimeout(()=>{resultEl.style.display=‘none’;resultEl.innerHTML=‘’;say(‘Form cleared.’);},0);});
+form.addEventListener(‘reset’,()=>{
+
+ setTimeout(()=>{
+
+  resultEl.style.display=‘none’;
+
+  resultEl.innerHTML=‘’;
+
+  say(‘Form cleared.’);
+
+ },0);
+
+});
 
 document.getElementById(‘savedCases’).addEventListener(‘click’,event=>{
 
- const button=event.target.closest(‘button[data-action]’);if(!button)return;
+ const button=event.target.closest(‘button[data-action]’);
 
- const id=button.dataset.id;const cases=readCases();const item=cases.find(x=>x.id===id);if(!item)return;
+ if(!button)return;
 
- if(button.dataset.action===‘open’){setData(item.data||{});resultEl.style.display=‘none’;say(‘Saved case opened.’);window.scrollTo({top:0,behavior:’smooth’});}
+ const id=button.dataset.id;
 
- if(button.dataset.action===‘delete’){if(!confirm(‘Delete this saved case?’))return;writeCases(cases.filter(x=>x.
- id!==id));renderCases();say(‘Saved case deleted.’);}
+ const cases=readCases();
+
+ const item=cases.find(x=>x.id===id);
+
+ if(!item)return;
+
+ if(button.dataset.action===‘open’){
+
+  setData(item.data||{});
+
+  resultEl.style.display=‘none’;
+
+  say(‘Saved case opened.’);
+
+  window.scrollTo({top:0,behavior:’smooth’});
+
+ }
+
+ if(!confirm(‘Delete this saved case?’))return;
+
+  writeCases(cases.filter(x=>x.id!==id));
+
+  renderCases();
+
+  say(‘Saved case deleted.’);
+
+ }
 
 });
 
@@ -368,4 +481,20 @@ renderCases();
 
 </body>
 
-</html> 
+</html>if(button.dataset.action===‘delete’){
+ if(!text.trim()){
+
+  say(‘Enter the chief complaint or HPI first.’,true);
+
+  return;
+
+ }
+
+ const patterns=[
+
+ {keys:[‘chest pain’,’chest tightness’],title:’Chest pain – important differential diagnoses’,items:[‘Acute coronary syndrome’,’Pulmonary embolism’,’Aortic dissection’,’Pneumothorax’,’Pneumonia / pleurisy’,’Gastro-oesophageal reflux or musculoskeletal pain’],tests:[‘ECG and serial troponins as clinically indicated’,’Vital signs and oxygen saturation’,’Chest X-ray when indicated’,’Assess thromboembolic and cardiovascular risk’]},
+
+ {keys:[‘shortness of breath’,’breathlessness’,’dyspnea’,’dyspnoea’],title:’Dyspnea – important differential diagnoses’,items:[‘Asthma or COPD exacerbation’,’Pneumonia’,’Heart failure’,’Pulmonary embolism’,’Pneumothorax’,’Anemia’],tests:[‘Pulse oximetry and vital signs’,’ECG and chest X-ray as indicated’,’CBC’,’Blood gas or other tests according to severity’]},
+
+ {keys:[‘abdominal pain’,’stomach pain’,’epigastric pain’],title:’Abdominal pain – important differential diagnoses’,items:[‘Gastroenteritis’,’Appendicitis’,’Biliary disease’,’Peptic ulcer disease’,’Pancreatitis’,’Urinary or renal pathology’,’Bowel obstruction or ischemia depending on presentation’],tests:[‘Focused abdominal examination’,’CBC, renal profile and liver tests as indicated’,’Urinalysis’,’Pregnancy test when relevant’,’Ultrasound or CT according to clinical assessment’]},
+ 
