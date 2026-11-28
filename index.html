@@ -511,53 +511,130 @@ function deleteCase(i){
  showCases();
 
 }
-
 function analyzeCase(){
+ const data=getData();
+ const text=(
+  data.complaint+' '+data.hpi+' '+data.ros
+ ).toLowerCase();
 
- let data=getData();
+ const rules=[
+ {
+  keys:['chest pain'],
+  diagnoses:[
+   ['Acute Coronary Syndrome','Consider in patients with ischemic-type chest pain and cardiovascular risk factors.'],
+   ['Pulmonary Embolism','Consider with sudden dyspnea, pleuritic pain or thromboembolic risk factors.'],
+   ['Pneumonia','Consider with fever, cough and respiratory symptoms.'],
+   ['Gastroesophageal Reflux Disease','Consider with burning retrosternal discomfort related to meals.']
+  ],
+  tests:['ECG','Serial cardiac troponins','Chest X-ray when indicated'],
+  management:['Urgent clinical assessment','Assess hemodynamic stability','Follow local emergency protocols']
+ },
+ {
+  keys:['abdominal pain','stomach pain'],
+  diagnoses:[
+   ['Acute Appendicitis','Consider with migratory pain and right iliac fossa tenderness.'],
+   ['Gastritis','Consider with epigastric discomfort and nausea.'],
+   ['Peptic Ulcer Disease','Consider with epigastric pain and relevant history.'],
+   ['Biliary Disease','Consider with right upper quadrant pain.'],
+   ['Acute Pancreatitis','Consider with severe epigastric pain radiating to the back.']
+  ],
+  tests:['CBC','Renal function and electrolytes','Liver function tests','Lipase','Abdominal ultrasound when indicated'],
+  management:['Assess hydration and vital signs','Analgesia according to clinical assessment','Urgent surgical assessment if indicated']
+ },
+ {
+  keys:['headache'],
+  diagnoses:[
+   ['Migraine','Consider with recurrent headache, nausea and photophobia.'],
+   ['Tension-Type Headache','Consider with bilateral pressing headache.'],
+   ['Cluster Headache','Consider with severe unilateral orbital pain and autonomic symptoms.'],
+   ['Meningitis','Consider with fever, neck stiffness and altered consciousness.']
+  ],
+  tests:['Neurological examination','Fundoscopy when appropriate','Neuroimaging or lumbar puncture when clinically indicated'],
+  management:['Assess neurological status','Identify secondary headache red flags','Urgent assessment if red flags are present']
+ },
+ {
+  keys:['fever'],
+  diagnoses:[
+   ['Viral Infection','Consider with acute systemic symptoms.'],
+   ['Bacterial Infection','Consider according to clinical focus and examination.'],
+   ['Urinary Tract Infection','Consider with urinary symptoms.'],
+   ['Pneumonia','Consider with cough and respiratory symptoms.']
+  ],
+  tests:['CBC','CRP when indicated','Urinalysis and culture when indicated','Blood cultures when clinically appropriate'],
+  management:['Assess severity and hydration','Identify the source of infection','Treat according to the identified cause']
+ },
+ {
+  keys:['dyspnea','shortness of breath'],
+  diagnoses:[
+   ['Asthma','Consider with episodic wheezing and reversible airflow obstruction.'],
+   ['Pneumonia','Consider with fever, cough and respiratory findings.'],
+   ['Heart Failure','Consider with orthopnea and peripheral edema.'],
+   ['Pulmonary Embolism','Consider with sudden dyspnea and thromboembolic risk factors.'],
+   ['COPD Exacerbation','Consider with known COPD and worsening respiratory symptoms.']
+  ],
+  tests:['Pulse oximetry','ECG','Chest X-ray','CBC','Blood gas when indicated'],
+  management:['Assess airway, breathing and circulation','Monitor oxygen saturation','Urgent assessment for severe respiratory distress']
+ }
+ ];
 
- let text=(data.complaint+' '+data.hpi).toLowerCase();
+ let selected=rules.find(rule=>
+  rule.keys.some(key=>text.includes(key))
+ );
 
- let diagnoses=[];
+ let redFlags=[
+  'severe chest pain',
+  'syncope',
+  'loss of consciousness',
+  'severe breathlessness',
+  'hemoptysis',
+  'neck stiffness',
+ html+='<li><strong>'+escapeHTML(item[0])+'</strong><p>'+escapeHTML(item[1])+'</p></li>';
+  });
+  html+='</ol>';
 
- if(text.includes('chest pain')){
+  html+='<h3>Recommended Investigations</h3><ul>';
+  selected.tests.forEach(test=>{
+   html+='<li>'+escapeHTML(test)+'</li>';
+  });
+  html+='</ul>';
 
-  diagnoses=['Acute Coronary Syndrome','Pulmonary Embolism','Pneumonia','Gastroesophageal Reflux Disease'];
-
- }else if(text.includes('abdominal pain')){
-
-  diagnoses=['Acute Appendicitis','Gastritis','Peptic Ulcer Disease','Biliary Disease','Acute Pancreatitis'];
-
- }else if(text.includes('headache')){
-
-  diagnoses=['Migraine','Tension-Type Headache','Cluster Headache','Meningitis (consider red flags)'];
-
- }else if(text.includes('fever')){
-
-  diagnoses=['Viral Infection','Bacterial Infection','Urinary Tract Infection','Pneumonia'];
-
- }else if(text.includes('dyspnea')||text.includes('shortness of breath')){
-
-  diagnoses=['Asthma','Pneumonia','Heart Failure','Pulmonary Embolism','COPD Exacerbation'];
-
- }else{
-
-  diagnoses=['Further clinical assessment is required','Consider common causes based on history','Evaluate relevant investigations'];
-
+  html+='<h3>Initial Management Considerations</h3><ul>';
+  selected.management.forEach(item=>{
+   html+='<li>'+escapeHTML(item)+'</li>';
+  });
+  html+='</ul>';
  }
 
- document.getElementById('diagnoses').innerHTML=
+ html+='<h3>Red Flags</h3>';
 
- '<ol>'+diagnoses.map(d=>'<li>'+escapeHTML(d)+'</li>').join('')+'</ol>';
+ if(warnings.length){
+  html+='<p style="color:#b42318"><strong>Potential warning symptoms identified:</strong></p><ul>';
+  warnings.forEach(item=>{
+   html+='<li>'+escapeHTML(item)+'</li>';
+  });
+  html+='</ul><p>Urgent clinical assessment may be required.</p>';
+ }else{
+  html+='<p>No predefined red-flag keywords were detected. Their absence does not exclude an emergency.</p>';
+ }
 
+ html+='<hr><p><strong>Clinical Reasoning:</strong> Differential diagnoses must be evaluated using the complete history, physical examination, risk factors and investigations. This tool does not establish or exclude a diagnosis.</p>';
+
+ document.getElementById('diagnoses').innerHTML=html;
  document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+} 'sudden severe headache',
+  'gastrointestinal bleeding',
+  'shock'
+ ];
 
-}
+ let warnings=redFlags.filter(flag=>text.includes(flag));
 
-showCases();
+ let html='';
 
-</script>
-
-</body>
-
-</html>
+ if(!selected){
+  html+='<h3>Further Clinical Assessment Required</h3>';
+  html+='<p>No matching predefined clinical pattern was identified. This does not exclude serious disease.</p>';
+ }else{
+  html+='<h3>Differential Diagnoses</h3>';
+  html+='<ol>';
+  selected.diagnoses.forEach(item=>{
